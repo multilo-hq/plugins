@@ -38,3 +38,9 @@ Raise `version` in `plugin.json` with every change: Multilo updates a plugin whe
 3. Open a pull request. Every plugin and every update is reviewed before it is merged.
 
 Plugins can run hooks and MCP servers on the user's computer. Multilo asks the user to approve each hook and each server before it runs.
+
+## Checking a plugin
+
+Run `npm install` once, then `npm run validate`. It checks the marketplace and every plugin kept in this repository the way Multilo reads them (a plugin listed from its own repository is checked there), using the JSON schemas in [`schemas/`](schemas). The same check runs on every pull request.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how plugins are reviewed, and [SECURITY.md](SECURITY.md) to report a problem privately.
