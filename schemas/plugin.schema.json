@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/multilo-hq/plugins/main/schemas/plugin.schema.json",
+  "title": "Multilo plugin manifest (.multilo-plugin/plugin.json)",
+  "type": "object",
+  "required": ["name", "version", "description"],
+  "properties": {
+    "name": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "description": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "author": {
+      "type": "object",
+      "required": ["name"],
+      "properties": { "name": { "type": "string" }, "email": { "type": "string" }, "url": { "type": "string", "format": "uri" } }
+    },
+    "homepage": { "type": "string", "format": "uri" },
+    "repository": { "type": "string" },
+    "license": { "type": "string" },
+    "keywords": { "type": "array", "items": { "type": "string" } },
+    "skills": { "type": ["string", "array"] },
+    "commands": { "type": ["string", "array", "object"] },
+    "agents": { "type": ["string", "array"] },
+    "hooks": { "type": ["string", "object"] },
+    "mcpServers": { "type": ["string", "object"] }
+  }
+}

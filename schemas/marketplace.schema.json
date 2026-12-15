@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/multilo-hq/plugins/main/schemas/marketplace.schema.json",
+  "title": "Multilo plugin marketplace (.multilo-plugin/marketplace.json)",
+  "type": "object",
+  "required": ["name", "owner", "plugins"],
+  "properties": {
+    "name": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$" },
+    "description": { "type": "string", "maxLength": 500 },
+    "owner": {
+      "type": "object",
+      "required": ["name"],
+      "properties": { "name": { "type": "string", "maxLength": 80 }, "email": { "type": "string", "format": "email" } }
+    },
+    "plugins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "source", "description", "version"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$" },
+          "description": { "type": "string", "minLength": 1, "maxLength": 500 },
+          "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+          "source": {
+            "oneOf": [
+              { "type": "string", "pattern": "^\\./(plugins|external_plugins)/[a-z0-9][a-z0-9-]{0,63}$" },
+              {
+                "type": "object",
+                "required": ["source", "repo"],
+                "properties": {
+                  "source": { "const": "github" },
+                  "repo": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+                  "ref": { "type": "string" }
+                }
+              }
+            ]
+          },
+          "category": { "type": "string", "maxLength": 40 },
+          "author": {
+            "type": "object",
+            "required": ["name"],
+            "properties": { "name": { "type": "string", "maxLength": 80 }, "email": { "type": "string" }, "url": { "type": "string", "format": "uri" } }
+          },
+          "homepage": { "type": "string", "format": "uri" }
+        }
+      }
+    }
+  }
+}
