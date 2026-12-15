@@ -45,7 +45,7 @@
     {
       "name": "results-table",
       "description": "Turn a data file into a paper-ready results table: group means and SDs, consistent decimals, in Markdown or LaTeX booktabs.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "Multilo",
         "email": "support@multilo.com"

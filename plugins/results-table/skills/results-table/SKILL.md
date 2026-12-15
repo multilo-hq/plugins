@@ -2,10 +2,10 @@
 name: results-table
 description: 'Use when the user asks to make a results table, tabulate data, or compute group means/SDs from CSV/Excel. Markdown or LaTeX output.'
 license: Apache-2.0
-allowed-tools: Bash, Read, Write, Edit
+allowed-tools: Read, Write, Edit
 metadata:
   file-types: data, markdown
-  version: '1.1'
+  version: '1.2'
   icon: table
   keywords: table, results table, tabulate, summary statistics, mean, standard deviation, latex, markdown table, formatting
 ---
@@ -24,10 +24,11 @@ LaTeX `booktabs` for submission) from a data file.
 1. **Read the data** with `Read` (CSV/TSV and Excel). Decide what
    the rows and columns should be, and whether to aggregate (e.g. mean ± SD per
    group). Confirm with the user if the grouping is ambiguous — once.
-2. **Adapt the template** [`./scripts/table.py`](./scripts/table.py): paste the
-   data into `DATA_CSV`, set `GROUP_BY` / `VALUE_COLS` (or leave raw), choose
+2. **Adapt the template** [`scripts/table.py`](./scripts/table.py): write a copy
+   into the Scratchpad, paste the data into `DATA_CSV`, set `GROUP_BY` / `VALUE_COLS` (or leave raw), choose
    `OUTPUT = "markdown" | "latex"`, and set significant figures.
-3. **Run it with `Bash`** (`python table.py` — Multilo's own Python; pandas installs on demand). It prints the formatted table.
+3. **Run your copy with `Bash`** (`python "<Scratchpad>/table.py"`). pandas comes
+   with Multilo's Python. It prints the formatted table.
 4. **Insert the Markdown table** into the document, or hand the LaTeX to the user
    for submission. Add a **numbered caption above the table** ("Table N. …").
 

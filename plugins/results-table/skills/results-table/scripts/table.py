@@ -1,8 +1,8 @@
-# results-table — publication-ready table template (run with `shell`).
+# results-table — publication-ready table template.
 #
 # The agent edits the `# === EDIT ===` block and runs this. It prints a
 # Markdown table (paste into the editor) or a LaTeX booktabs table (for
-# submission). pandas is available in the Multilo's own Python.
+# submission). pandas comes with Multilo's Python.
 
 import io
 import pandas as pd
