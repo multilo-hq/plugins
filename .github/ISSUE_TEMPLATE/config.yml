@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a problem with a plugin or with Multilo
+    url: https://github.com/multilo-hq/multilo/issues/new/choose
+    about: Issues are tracked in multilo-hq/multilo.
+  - name: Security problem in a plugin
+    url: https://github.com/multilo-hq/plugins/blob/main/SECURITY.md
+    about: Please report it privately.
